@@ -1,3 +1,5 @@
+// Модуль обработки данных: сортировка, фильтрация, статистика
+
 export function sortProducts(products, criteria) {
   const copy = [...products];
   switch (criteria) {
