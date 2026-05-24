@@ -1,14 +1,27 @@
+// Модуль обработки данных: сортировка, фильтрация, статистика
+
 export function sortProducts(products, criteria) {
   const copy = [...products];
   switch (criteria) {
     case 'price_asc':
+    case 'price-asc':
       return copy.sort((a, b) => a.price - b.price);
+
     case 'price_desc':
+    case 'price-desc':
       return copy.sort((a, b) => b.price - a.price);
+
     case 'rating_desc':
+    case 'rating-desc':
       return copy.sort((a, b) => b.rating.rate - a.rating.rate);
+
     case 'title_asc':
+    case 'title-asc':
       return copy.sort((a, b) => a.title.localeCompare(b.title));
+
+    case 'title_desc':
+    case 'title-desc':
+      return copy.sort((a, b) => b.title.localeCompare(a.title));
     default:
       return copy;
   }
