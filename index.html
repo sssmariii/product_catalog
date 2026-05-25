@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Catalog | FakeStore</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="welcome-screen" class="welcome-screen">
+      <div class="welcome-card">
+        <div class="welcome-icon"><i class="fas fa-store"></i></div>
+        <h1>Добро пожаловать в каталог товаров!</h1>
+        <p>Представьтесь, пожалуйста</p>
+        <form id="welcome-form">
+          <div class="input-group">
+            <i class="fas fa-user"></i>
+            <input
+              type="text"
+              id="user-name"
+              placeholder="Ваше имя"
+              required
+              autocomplete="off"
+            />
+          </div>
+          <button type="submit" class="btn-primary">
+            <i class="fas fa-arrow-right"></i> Войти
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="catalog-screen" class="catalog-screen" style="display: none">
+      <header class="header">
+        <div class="container">
+          <div class="header-content">
+            <div class="logo">
+              <i class="fas fa-shopping-bag"></i>
+              <span>Product<span>Catalog</span></span>
+            </div>
+            <div id="user-greeting" class="user-greeting">
+              <i class="fas fa-user-circle"></i>
+              <span id="greeting-text"></span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="container">
+          <div class="controls-panel">
+            <div class="controls-row">
+              <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input
+                  type="text"
+                  id="search-input"
+                  placeholder="Поиск товаров..."
+                  autocomplete="off"
+                />
+              </div>
+              <div class="sort-box">
+                <label><i class="fas fa-sort"></i> Сортировать:</label>
+                <select id="sort-select">
+                  <option value="default">По умолчанию</option>
+                  <option value="price-asc">Цена: от дешёвых к дорогим</option>
+                  <option value="price-desc">Цена: от дорогих к дешёвым</option>
+                  <option value="rating-desc">
+                    Рейтинг: от лучших к худшим
+                  </option>
+                  <option value="title-asc">Название: А-Я</option>
+                  <option value="title-desc">Название: Я-А</option>
+                </select>
+              </div>
+              <div class="view-toggle">
+                <button
+                  id="grid-view-btn"
+                  class="view-btn active"
+                  title="Сетка"
+                >
+                  <i class="fas fa-th"></i>
+                </button>
+                <button id="list-view-btn" class="view-btn" title="Список">
+                  <i class="fas fa-list"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="controls-row">
+              <div class="filter-box">
+                <label><i class="fas fa-filter"></i> Категории:</label>
+                <div id="categories-filter" class="categories-filter">
+                  <button data-category="all" class="filter-chip active">
+                    Все
+                  </button>
+                </div>
+              </div>
+              <button id="reset-filters" class="btn-reset">
+                <i class="fas fa-undo-alt"></i> Сбросить
+              </button>
+            </div>
+          </div>
+
+          <div class="stats-panel">
+            <div class="stat-card">
+              <i class="fas fa-boxes"></i>
+              <div class="stat-info">
+                <span class="stat-label">Товаров:</span>
+                <span class="stat-value" id="products-count">0</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-chart-line"></i>
+              <div class="stat-info">
+                <span class="stat-label">Средняя цена:</span>
+                <span class="stat-value" id="average-price">0 ₽</span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="products-container"
+            class="products-container grid-view"
+          ></div>
+
+          <div
+            id="loading-indicator"
+            class="loading-indicator"
+            style="display: none"
+          >
+            <i class="fas fa-spinner fa-spin"></i>
+            <span>Загрузка товаров...</span>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
